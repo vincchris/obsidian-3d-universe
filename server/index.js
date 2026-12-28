@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import chokidar from 'chokidar';
 import { WebSocketServer } from 'ws';
 import { buildVaultGraph } from './vaultParser.js';
+import { runAiChat } from './aiAgent.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -213,6 +214,24 @@ app.post('/api/config/reset-demo', async (_req, res) => {
     isDemo: true,
     stats: currentGraph.stats,
   });
+});
+
+app.post('/api/ai/chat', async (req, res) => {
+  const { messages, llmConfig, activeNoteId } = req.body || {};
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return res.status(400).json({ error: 'Messages array is required.' });
+  }
+  try {
+    const result = await runAiChat({
+      messages,
+      llmConfig,
+      vaultRoot: currentVaultPath,
+      activeNoteId,
+    });
+    return res.json(result);
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'AI Chat failed.' });
+  }
 });
 
 // Serve built frontend in production

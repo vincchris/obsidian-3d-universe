@@ -66,6 +66,8 @@ body,
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 1;
+  isolation: isolate;
 }
 
 /* CSS2D Interactive Node Labels */
@@ -73,6 +75,9 @@ body,
   pointer-events: auto;
   cursor: pointer;
   user-select: none;
+  max-width: 175px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 3px 9px;
   border-radius: 999px;
   font-family: var(--font-sans);
@@ -774,6 +779,104 @@ body,
   display: grid;
   place-items: center;
   padding: 16px;
+}
+
+/* AI Chat Drawer */
+.ai-chat-drawer {
+  position: absolute;
+  top: 76px;
+  right: 16px;
+  bottom: 72px;
+  width: 410px;
+  max-width: calc(100vw - 32px);
+  z-index: 36;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideInRight 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ai-config-panel {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(7, 10, 19, 0.85);
+}
+
+.ai-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-msg {
+  max-width: 92%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ai-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(6, 182, 212, 0.28));
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: #ffffff;
+}
+
+.ai-msg.assistant {
+  align-self: flex-start;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid var(--border-subtle);
+  color: #e2e8f0;
+}
+
+.ai-msg-content {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ai-msg-content p:last-child {
+  margin-bottom: 0;
+}
+
+.ai-tool-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.ai-tool-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+
+.ai-quick-prompts {
+  padding: 8px 14px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ai-chat-input-row {
+  padding: 12px 14px;
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(10, 14, 26, 0.8);
 }
 
 .modal-card {

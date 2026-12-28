@@ -9,6 +9,7 @@ An interactive, real-time **3D Knowledge Graph Visualizer** and **AI MCP Server*
 - **Interactive 3D Force-Directed Graph**: Built with Three.js & `CSS2DRenderer`. Hover over any 3D node or floating text label to highlight connected notes and preview a summary card.
 - **Click-to-Read Markdown Drawer**: Clicking any node smoothly flies the 3D camera to it and opens a glassmorphic reader supporting headings, code blocks, task lists, Obsidian callouts (`> [!TIP]`, `> [!NOTE]`), clickable `[[wikilinks]]`, outgoing links, and backlinks.
 - **Real-Time Vault Automation**: Powered by `chokidar` and WebSockets (`/ws`). Creating, editing, or deleting a `.md` file in Obsidian updates the 3D graph and reader instantaneously without losing node positions.
+- **In-App AI Chat Assistant**: Chat directly inside the web app (works out-of-the-box in **Local Mode**, or connect **Google Gemini, OpenAI, Groq, OpenRouter, or Ollama**) to create/edit/enhance/delete Obsidian notes AND change the 3D UI appearance via natural language.
 - **AI MCP Server (`server/mcpServer.js`)**: Connect Claude, Cursor, or Antigravity so AI can **create, read, search, update, enhance, and delete** notes in your Obsidian vault—with changes appearing live in 3D.
 - **Appearance Customizer**: Customize background color, 3D starfield, node color modes (by folder, connection count, or custom hex), node size, glow intensity, edge color/opacity, and label font size (persisted in `localStorage`).
 - **Anti-Lag Performance Engine**:

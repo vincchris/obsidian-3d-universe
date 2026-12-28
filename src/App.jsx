@@ -13,11 +13,13 @@ import {
   Folder,
   RefreshCw,
   Palette,
+  Bot,
 } from 'lucide-react';
 import Graph3D, { DEFAULT_APPEARANCE, getFolderColor } from './components/Graph3D.jsx';
 import ReaderDrawer from './components/ReaderDrawer.jsx';
 import VaultSettingsModal from './components/VaultSettingsModal.jsx';
 import AppearanceModal from './components/AppearanceModal.jsx';
+import AiChatDrawer from './components/AiChatDrawer.jsx';
 
 const APPEARANCE_STORAGE_KEY = 'obsidian-3d-appearance-v1';
 
@@ -45,6 +47,7 @@ export default function App() {
   const [cameraCommand, setCameraCommand] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const [aiChatOpen, setAiChatOpen] = useState(false);
   const [appearance, setAppearance] = useState(() => {
     try {
       const saved = localStorage.getItem(APPEARANCE_STORAGE_KEY);
@@ -62,6 +65,30 @@ export default function App() {
       localStorage.setItem(APPEARANCE_STORAGE_KEY, JSON.stringify(next));
     } catch {
       // Ignore storage quota errors
+    }
+  };
+
+  const handleApplyUiActions = (actions) => {
+    for (const act of actions) {
+      if (act.type === 'appearance' && act.payload) {
+        const { autoRotate: ar, showLabels: sl, ...rest } = act.payload;
+        if (typeof ar === 'boolean') setAutoRotate(ar);
+        if (typeof sl === 'boolean') setShowLabels(sl);
+        if (Object.keys(rest).length > 0) {
+          setAppearance((prev) => {
+            const next = { ...prev, ...rest };
+            try {
+              localStorage.setItem(APPEARANCE_STORAGE_KEY, JSON.stringify(next));
+            } catch {
+              // Ignore storage quota errors
+            }
+            return next;
+          });
+        }
+      } else if (act.type === 'focus' && act.noteId) {
+        setSelectedNodeId(act.noteId);
+        setAutoRotate(false);
+      }
     }
   };
 
@@ -263,6 +290,15 @@ export default function App() {
           </button>
           <button
             type="button"
+            className={`btn-glass ${aiChatOpen ? 'active' : ''}`}
+            onClick={() => setAiChatOpen((v) => !v)}
+            title="Buka AI Chat untuk ubah catatan & tampilan 3D"
+          >
+            <Bot size={15} />
+            <span>AI Chat</span>
+          </button>
+          <button
+            type="button"
             className="btn-glass active"
             onClick={() => setSettingsOpen(true)}
           >
@@ -448,6 +484,14 @@ export default function App() {
         appearance={appearance}
         onChange={handleAppearanceChange}
         onClose={() => setAppearanceOpen(false)}
+      />
+
+      {/* In-App AI Chat Drawer */}
+      <AiChatDrawer
+        isOpen={aiChatOpen}
+        activeNoteId={selectedNodeId}
+        onClose={() => setAiChatOpen(false)}
+        onApplyUiActions={handleApplyUiActions}
       />
     </div>
   );

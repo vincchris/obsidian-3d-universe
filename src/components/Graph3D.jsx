@@ -507,9 +507,9 @@ export default function Graph3D({
 
     st.nodeArray = [...st.nodeMap.values()];
 
-    // Sort top degree nodes for label capping on huge vaults (>100 nodes)
+    // Sort top degree nodes for label capping on larger vaults (>45 nodes)
     const sortedByDegree = [...st.nodeArray].sort((a, b) => b.node.degree - a.node.degree);
-    const topLabelSet = new Set(sortedByDegree.slice(0, 90).map((i) => i.node.id));
+    const topLabelSet = new Set(sortedByDegree.slice(0, 40).map((i) => i.node.id));
     st.topLabelSet = topLabelSet;
 
     // Rebuild single LineSegments geometry for all edges
@@ -586,7 +586,7 @@ export default function Graph3D({
     const focusId = hoveredNodeId || selectedNodeId;
     const neighbors = focusId ? st.neighborMap.get(focusId) || new Set() : null;
     const hasFilter = matchedIds && matchedIds.size > 0;
-    const manyNodes = st.nodeArray.length > 100;
+    const manyNodes = st.nodeArray.length > 45;
 
     for (let i = 0; i < st.nodeArray.length; i++) {
       const item = st.nodeArray[i];
