@@ -1,0 +1,40 @@
+name: CI & Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Least-privilege permissions for open-source security
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: Build, Smoke Test & Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies safely
+        run: npm ci
+
+      - name: Build production frontend
+        run: npm run build
+
+      - name: Smoke test server & MCP syntax
+        run: |
+          node --check server/index.js
+          node --check server/vaultParser.js
+          node --check server/mcpServer.js
+
+      - name: Run npm security audit
+        run: npm audit --audit-level=high
